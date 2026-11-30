@@ -60,3 +60,12 @@ The separate public CSV coursework exercise previously passed 6/6 local unit tes
 The developer reports the public `python -m unittest discover -s tests -v` suite passed after installing the advanced-indicator upgrade. The exact total from that local run has not been preserved in this report; obtain the final `Ran N tests` line before recording a count. The successful public run is separate from the **25/25 private offline scripts recorded November 17**.
 
 Reproduce locally: `python -m unittest discover -s tests -v`; then `python -m demo.analyze_market demo/extended_sample_prices.csv --advanced`. This exercises synthetic data only and does not verify broker orders.
+
+
+## November 30, 2026 — Sprint 2 verified historical data gate
+
+The developer provided terminal output from the recovered private offline runner after historical OHLCV validation was integrated before private indicator computation. **25/25 approved offline scripts passed; 0 failed**, at private Git revision `76efc25b7102fa4c2fdd3b6f91cb5e7df26e154f`. The recorded report directory was timestamped `20261130T194627_280190Z`. The original November 17 baseline above is retained as a separate historical run.
+
+Additional independently reported checks: **15/15** private historical OHLCV unit tests, **11/11** private Balanced V1 policy unit tests, and **24/24** synthetic public/private indicator parity comparisons passed. These are different categories (scripts, unit methods and comparisons); do not sum them as if they were a single test-coverage metric. The private Balanced V1 numeric quality policy is implemented but not yet wired to scanner eligibility.
+
+The public unit suite also passed according to the developer, but the exact final public `Ran N tests` count was not retained. The real broker-connected paper-order lifecycle remains unverified by these offline tests. The reports/logs and private source code were not published.

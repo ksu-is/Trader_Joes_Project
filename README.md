@@ -5,14 +5,14 @@
 
 Trader Joe's Agent is an ongoing Python software engineering project that combines market analysis, candidate discovery, supervised operation, operational safeguards, and reliability testing. This repository is its **coursework-facing development portfolio**, not the operational trading engine.
 
-> **Current stage (November 17, 2026):** Pre-submission paper-environment development with a recorded **25/25 passing offline regression baseline**. Real broker order submission, acknowledgment, and end-to-end reconciliation have **not** yet been verified; neither profitability nor production readiness is claimed.
+> **Current stage (November 30, 2026):** Historical OHLCV integrity checks are integrated ahead of private indicator calculations; the approved private offline regression was **25/25 PASS** after integration. Separate developer-reported results include **15/15 OHLCV validation tests**, **11/11 Balanced V1 policy tests**, and **24/24 synthetic indicator-parity checks**. Numeric quality scoring is **not yet enforced in the scanner**; real broker execution remains unverified.
 
 ## Project at a glance
 
 | Metric | Reviewed evidence | Interpretation |
 | --- | --- | --- |
-| **29 private Python test modules** | Test inventory reviewed November 17, 2026 | 25 in the approved offline suite, 4 kept separate as real paper-broker integration scripts |
-| **25/25 approved offline scripts passed** | Developer-run Baseline 4, November 17, 2026; exit code 0 | One complete allowlisted offline regression run; not real broker execution or measured coverage |
+| **Historical private inventory: 29 test modules** | Reviewed November 17, 2026 | Inventory later grew; the approved offline regression retains 25 scripts, excluding actual broker-integration scenarios |
+| **25/25 approved offline scripts passed** | Developer-run November 30 after OHLCV integration; revision `76efc25` | Script-level regression evidence; not real broker execution or measured coverage |
 | **Persistent offline regression runner** | Records per-script exit codes, success markers, timestamped logs, summary CSV/JSON, and tested Git revision | Repeatable developer-local evidence; not independent public-repository CI |
 | **First Git record: October 7, 2026** | Earliest previously reviewed private commit | Project work may have started earlier |
 | **Paper submission readiness** | Pre-submission paper testing reported by developer | No actual broker paper-order submission or acknowledgment verified end-to-end |
@@ -51,7 +51,7 @@ On **November 17, 2026**, the developer ran a permanent, allowlisted offline reg
 
 The expanded suite covers execution permissions, explicit human authorization, order transitions, mock submission guards, duplicate prevention, simulated timeout and ambiguous-acknowledgment handling, persistence, reconciliation, journal records, fill handling, and recovery scenarios. Several older scenario tests were revised to use temporary state and mocked interactions rather than normal application data.
 
-**Scope:** This is a developer-reported run of 25 approved Python scripts, not a count of all assertions, a test-coverage percentage, a CI result, or proof of actual broker-submitted orders. The dedicated startup integrity gate is a **planned** feature and is distinct from the full offline regression suite.
+**Scope:** The historical November 17 record remains valid, and a fresh 25/25 offline script run was reported on November 30 after the private OHLCV integration. The private startup integrity gate is now implemented and separately tested; neither it nor passing offline scripts authorize an order. This is not coverage, independent CI certification or evidence of broker-confirmed submissions.
 
 [Read the recorded results and limitations](TEST_RESULTS.md).
 
@@ -93,11 +93,11 @@ The **Chimp Office** is an optional Phaser 4 concept meant to make Trader Joe's 
 
 ## Upcoming priorities
 
-1. Keep the 25-script offline regression baseline repeatable and inspect new failures rather than weakening safety controls.
-2. Add a small, separate, mandatory fail-closed startup integrity check; do not auto-arm paper execution.
-3. Continue targeted failure injection and a dedicated caller-level reconciliation regression.
-4. Complete a carefully authorized, supervised first paper-order submission and verify acknowledgment, persistence, and broker reconciliation.
-5. Prepare a sanitized, non-executing demonstration of the private application for coursework.
+1. Preserve the verified 25-script offline regression baseline and add isolated OHLCV-to-indicator failure-injection tests.
+2. Build exchange-session- and feed-aware quality measurements before considering Balanced V1 scanner threshold enforcement.
+3. Review private feature-branch changes, safeguard operational files, and finalize Sprint 2 documentation/evidence.
+4. Prepare a sanitized, non-executing synthetic-data demonstration for coursework.
+5. Separately plan controlled paper-broker lifecycle verification; no real submission is established by the offline suite.
 
 [Full semester roadmap](projectroadmap.md) · [Sprint 1](SPRINT_1.md)
 
@@ -126,7 +126,7 @@ The repository also currently contains a separate offline CSV example in `demo/`
 
 ## Sprint 2 — public implementation (November 30, 2026)
 
-The KSU repository now includes executable, broker-independent Python market analysis: SMA/EMA, RSI, MACD, Bollinger Bands, returns, volatility, and trend classification over synthetic CSV data. The developer reports the expanded public unit tests passed locally. See [Sprint 2 development and validation](SPRINT_2.md) and the [Architecture Overview](docs/ARCHITECTURE_OVERVIEW.md). This is educational calculation code, **not** a live execution subsystem. The private regression baseline elsewhere on this page remains a separate November 17 historical result.
+The KSU repository now includes executable broker-independent Python market analysis **and full-history OHLCV integrity validation** with synthetic tests. The private engine integrates the OHLCV gate before indicator calculations; the developer reported a subsequent **25/25 PASS offline regression**, **15/15 private OHLCV unit tests**, **11/11 private Balanced V1 policy unit tests** and **24/24 synthetic indicator parity comparisons**. Balanced numerical scoring is a separate **policy evaluator not yet wired into the private scanner** because session/feed-aware measurements remain to be developed. See [Sprint 2](SPRINT_2.md), [Test Results](TEST_RESULTS.md) and [Architecture](docs/ARCHITECTURE_OVERVIEW.md). Public demos do not use a live broker.
 
 Try the reproducible offline demo:
 
@@ -150,4 +150,3 @@ Every proposed disclosure is subject to [Disclosure Policy](DISCLOSURE_POLICY.md
 ## Broker integration and order lifecycle
 
 The private agent separates market analysis from broker execution. It uses explicit operator authorization, risk and state checks, a restricted Webull paper-order adapter, and tracked order states. [See the broker workflow and sanitized demonstration](docs/BROKER_WORKFLOW.md). Real end-to-end paper-broker execution remains a separate verification milestone.
-

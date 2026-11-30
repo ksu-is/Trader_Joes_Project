@@ -172,3 +172,21 @@ This update supplements the historical roadmap above. It concerns the public syn
 - [ ] **LATER:** Supervised, sanitized live course demonstration; paper-broker lifecycle still requires separate confirmation.
 
 See [Sprint 2](SPRINT_2.md) and [Architecture](docs/ARCHITECTURE_OVERVIEW.md).
+
+
+## Sprint 2 evidence refresh — November 30, 2026 (supersedes earlier proposed statuses)
+
+The earlier roadmap entries above preserve planning history. Current private feature-branch and public implementation status:
+
+- [x] Implement public synthetic OHLCV history validator and unit tests; private validator checks raw history ahead of indicators in trading workflow, scanner and position review.
+- [x] Correct private flat-series RSI to neutral 50 and record developer-reported 24/24 synthetic comparison cases.
+- [x] Restore the approved offline runner; record 25/25 passing scripts on November 30 **after** OHLCV integration (private revision `76efc25`).
+- [x] Implement private startup-integrity checks and separately test fail-closed conditions; these do not auto-authorize execution.
+- [x] Implement and developer-test the private **Balanced V1 policy evaluator** (11/11 unit tests), distinct from raw integrity and candidate scoring.
+- [ ] Design verified market-session/feed-aware inputs for all five quality factors and integrate measured Balanced V1 eligibility into scanner only after tests justify it.
+- [ ] Complete Sprint 2 documentation and exact public test-count evidence; review public/private disclosure and branch merge readiness.
+- [ ] Add isolated end-to-end OHLCV failure-injection checks before indicators/scoring/broker use.
+- [ ] Create a sanitized, non-executing Sprint 2 synthetic-data course demonstration.
+- [ ] Verify real paper-broker submissions and reconciliation separately; **not covered** by offline pass counts.
+
+See [Sprint 2](SPRINT_2.md) and [Test Results](TEST_RESULTS.md). These updates do not claim profitability, production readiness, full coverage or completed course submission.

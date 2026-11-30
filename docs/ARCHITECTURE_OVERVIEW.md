@@ -21,7 +21,7 @@ flowchart TD
 
 | Layer | Responsibility | Evidence status |
 | --- | --- | --- |
-| Market data | Retrieve historical price/volume bars; distinguish usable from invalid or stale inputs | Implemented privately; historical-window validation needs hardening |
+| Market data | Retrieve OHLCV history and reject invalid full-history observations before indicators | Historical integrity gate integrated privately; session/feed-aware numeric quality measurements remain pending |
 | Indicator computation | Calculate EMA, RSI, MACD, ATR, and volume/momentum measures | Implemented privately; public calculations independently exercised |
 | Analytical interpretation | Score observations, explain reasons, propose entry/risk levels | Implemented privately; does not itself authorize an order |
 | Risk controls | Evaluate timing, market-data integrity, available funds, portfolio restrictions, and other gates | Implemented privately; continuing failure-path tests |
@@ -42,3 +42,12 @@ flowchart TD
 - Public demonstration output should come from synthetic datasets. Private account and credential details must not be included in the course repository.
 
 Read the [Sprint 2 summary](../SPRINT_2.md) for specific additions, discovered discrepancies, and pending integration work.
+
+
+## Sprint 2 quality-policy boundary
+
+The production-facing private paths now apply **raw OHLCV integrity validation before indicator computation**. This is a hard PASS/FAIL gate; missing, corrupt or inconsistent observations cannot be accepted based on a high trading candidate score.
+
+A separate **Balanced V1 quality policy** has been implemented and tested privately, using historical coverage (30), freshness (25), session completeness (20), volume reliability (15) and feed consistency (10). Below 75 would block candidate scoring; 75–89.99 would allow a warning; 90+ would pass without a quality warning. Missing factor measurements remain **UNRATED**. The numeric policy is **not yet integrated into the scanner** because exchange/session-aware factor measurements require further development.
+
+Quality eligibility never substitutes for portfolio, human authorization, runtime trading permission, startup safety or broker reconciliation checks. Details and evidence: [Sprint 2](../SPRINT_2.md) and [Test Results](../TEST_RESULTS.md).

@@ -95,3 +95,7 @@ The public test suite demonstrates the educational implementation, not the compl
 Sprint 2 was valuable because it challenged the assumption that passing tests automatically establish reliability. The separate worktree turned hidden environmental dependencies into observable failures, and repairing the test fixtures rather than weakening the application preserved the original safety intent. The project now has stronger offline evidence, clearer boundaries between analysis and authorization, and a public implementation that can be tested independently. The next sprint should build on those foundations rather than mistake them for production readiness.
 
 **Related:** [Sprint 1 Retrospective](SPRINT_1_RETROSPECTIVE.md) · [Sprint 2](SPRINT_2.md) · [Decision Log](DECISION_LOG.md) · [Engineering Achievements](ENGINEERING_ACHIEVEMENTS.md) · [Test Results](TEST_RESULTS.md) · [Roadmap](projectroadmap.md)
+
+## End-of-day Sprint 2 closeout — November 30, 2026
+
+The offline milestone is documented in [Sprint 2 closeout](SPRINT_2_CLOSEOUT.md). Experimental scanner policy wiring is committed separately, but tests and a production measurement provider remain outstanding. A read-only market discovery experiment and operational recovery review informed the [Sprint 3 plan](SPRINT_3.md) and [security engineering reflection](SECURITY_ENGINEERING_REFLECTION.md). The private release merge and operational readiness are not complete.

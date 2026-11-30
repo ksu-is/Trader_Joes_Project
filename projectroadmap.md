@@ -1,6 +1,6 @@
 # Trader Joe's Agent — Engineering Roadmap
 
-**Updated:** November 17, 2026 (Eastern time)  
+**Updated:** November 30, 2026 (Eastern time)  
 **Project:** Privately developed Python trading agent; public engineering and coursework portfolio  
 **Owner:** Solo student developer
 
@@ -33,7 +33,7 @@ This roadmap shows **where the project stands, what we will verify next, and wha
 | Public coursework portfolio | ✅ Established in `ksu-is` | Confirm remaining instructor requirements |
 | Chimp Office | 💡 Concept documented; Phaser 4 starter package exists | Optional prototype after core priorities |
 
-The **29 modules** were developed and exercised over multiple stages; many were run repeatedly following code changes and passed historically. A **complete, recorded run against the current version remains outstanding**. See [Testing Evidence](TEST_RESULTS.md).
+The **29 modules** were developed and exercised over multiple stages; many were run repeatedly following code changes and passed historically. A **25/25 approved offline baseline was recorded November 17**; subsequent changes need their own recorded run. See [Testing Evidence](TEST_RESULTS.md).
 
 ---
 
@@ -157,3 +157,18 @@ The Chimp Office's visual concept is already [documented](docs/CHIMP_OFFICE_CONC
 When work changes, update **the status, the evidence, and the remaining gap** together. Use the [Test Results](TEST_RESULTS.md) page for actual run totals, the [Decision Log](DECISION_LOG.md) for rationale, and [Engineering Achievements](ENGINEERING_ACHIEVEMENTS.md) for the problems and solutions. General publication boundaries remain in the [README](README.md) and [Disclosure Policy](DISCLOSURE_POLICY.md).
 
 **Related:** [Development Status](DEVELOPMENT_STATUS.md) · [Development History](DEVELOPMENT_HISTORY.md) · [Research](RESEARCH.md) · [Sprint 1](SPRINT_1.md).
+
+
+## Sprint 2 update — November 30, 2026
+
+This update supplements the historical roadmap above. It concerns the public synthetic-data demo, **not** broker-integrated execution.
+
+- [x] **DONE:** Implement basic public indicators, returns, volatility, and rule-based trend classification.
+- [x] **DONE:** Implement public RSI, MACD, EMA, and Bollinger Bands with regression tests; developer reports local suite passed.
+- [x] **DONE (review only):** Compare public calculations and private `Indicators.py`/market-data safeguards; identify gaps without replacing mature private code.
+- [ ] **NEXT:** Capture exact local test totals and dated outputs for the public suite.
+- [ ] **NEXT:** Prototype reusable historical OHLCV integrity validation, including ordering, duplicates, finite values, and timestamp cases.
+- [ ] **NEXT:** Add private regression fixtures for flat RSI neutral behavior and cross-implementation agreement; only then integrate.
+- [ ] **LATER:** Supervised, sanitized live course demonstration; paper-broker lifecycle still requires separate confirmation.
+
+See [Sprint 2](SPRINT_2.md) and [Architecture](docs/ARCHITECTURE_OVERVIEW.md).

@@ -99,7 +99,7 @@ The **Chimp Office** is an optional Phaser 4 concept meant to make Trader Joe's 
 4. Complete a carefully authorized, supervised first paper-order submission and verify acknowledgment, persistence, and broker reconciliation.
 5. Prepare a sanitized, non-executing demonstration of the private application for coursework.
 
-[Full semester roadmap](ROADMAP.md) · [Sprint 1](SPRINT_1.md)
+[Full semester roadmap](projectroadmap.md) · [Sprint 1](SPRINT_1.md)
 
 ## Project documents
 
@@ -115,13 +115,25 @@ The **Chimp Office** is an optional Phaser 4 concept meant to make Trader Joe's 
 | [Risk Management & Safety](docs/RISK_AND_SAFETY.md) | Safeguards, uncertainty, and reliability principles |
 | [Chimp Office Concept](docs/CHIMP_OFFICE_CONCEPT.md) | Animated workplace vision, personalities, and proposed Phaser 4 milestones |
 | [Changelog](CHANGELOG.md) | Engineering corrections and progress |
-| [Roadmap](ROADMAP.md) | Completed work, sprint objectives, and future work |
+| [Roadmap](projectroadmap.md) | Completed work, sprint objectives, and future work |
 | [Research](RESEARCH.md) | Comparative research, reference projects, and ideas evaluated without copying implementation code |
 | [Disclosure Policy](DISCLOSURE_POLICY.md) | Case-by-case publication review |
 
 ## Public educational materials
 
-The repository also currently contains a separate offline CSV example in `demo/` and its tests in `tests/`. These were **independently written for coursework** and are **not** derived from or representative of the private trading engine. They are intentionally not the central measure of this project's progress.
+The repository also currently contains a separate offline CSV example in `demo/` and its tests in `tests/`. These are independently written, synthetic-data coursework examples. They illustrate reusable analysis ideas but are not copies of, or substitutes for, the private trading engine.
+
+
+## Sprint 2 — public implementation (November 30, 2026)
+
+The KSU repository now includes executable, broker-independent Python market analysis: SMA/EMA, RSI, MACD, Bollinger Bands, returns, volatility, and trend classification over synthetic CSV data. The developer reports the expanded public unit tests passed locally. See [Sprint 2 development and validation](SPRINT_2.md) and the [Architecture Overview](docs/ARCHITECTURE_OVERVIEW.md). This is educational calculation code, **not** a live execution subsystem. The private regression baseline elsewhere on this page remains a separate November 17 historical result.
+
+Try the reproducible offline demo:
+
+```powershell
+python -m unittest discover -s tests -v
+python -m demo.analyze_market demo/extended_sample_prices.csv --advanced
+```
 
 ## Instructor review and privacy
 

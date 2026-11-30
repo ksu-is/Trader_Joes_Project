@@ -53,3 +53,10 @@ Earlier November 16 documentation listed 29 private test modules and only three 
 The separate public CSV coursework exercise previously passed 6/6 local unit tests. It is not part of this private trading-agent baseline.
 
 **Reporting principle:** A pass in a simulated offline scenario does not establish a successful real broker transaction. The public report summarizes outcomes without publishing source code, local operational logs, financial-account data, or configuration values.
+
+
+## Public KSU analysis suite — November 30, 2026
+
+The developer reports the public `python -m unittest discover -s tests -v` suite passed after installing the advanced-indicator upgrade. The exact total from that local run has not been preserved in this report; obtain the final `Ran N tests` line before recording a count. The successful public run is separate from the **25/25 private offline scripts recorded November 17**.
+
+Reproduce locally: `python -m unittest discover -s tests -v`; then `python -m demo.analyze_market demo/extended_sample_prices.csv --advanced`. This exercises synthetic data only and does not verify broker orders.

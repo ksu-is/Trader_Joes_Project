@@ -146,3 +146,8 @@ Every proposed disclosure is subject to [Disclosure Policy](DISCLOSURE_POLICY.md
 ---
 
 *Trader Joe's Agent — open engineering progress, with sensitive operational information kept secure.*
+
+## Broker integration and order lifecycle
+
+The private agent separates market analysis from broker execution. It uses explicit operator authorization, risk and state checks, a restricted Webull paper-order adapter, and tracked order states. [See the broker workflow and sanitized demonstration](docs/BROKER_WORKFLOW.md). Real end-to-end paper-broker execution remains a separate verification milestone.
+

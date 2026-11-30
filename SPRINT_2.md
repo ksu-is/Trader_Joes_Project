@@ -29,7 +29,7 @@ python -m unittest discover -s tests -v
 python -m demo.analyze_market demo/extended_sample_prices.csv --advanced
 ```
 
-The developer previously reported the public unit suite passing, but its final aggregate `Ran N tests` line has not been retained. Do not substitute a private test count for the public total.
+The developer subsequently recorded 42/42 public unit tests passing in 0.047 seconds at public revision `3261c94`.
 
 ## Private integration (sanitized summary)
 
@@ -74,15 +74,15 @@ Score = sum of each measured 0â€“100 percentage Ã— its weight Ã· 100.
 | Private OHLCV validation unit tests | **15/15 PASS** (developer-reported) | Synthetic broker-free cases |
 | Private Balanced V1 policy tests | **11/11 PASS** (developer-reported) | Boundary conditions, missing metrics, invalid inputs and hard integrity priority |
 | Synthetic indicator parity | **24/24 PASS** (developer-reported) | Public/private calculation comparison |
-| Public demo unit tests | **PASS reported; total unrecorded** | Educational public code, separate from private suites |
+| Public demo unit tests | **42/42 PASS** (0.047 seconds) | Educational public code, separate from private suites |
 
 The 25 is a count of **scripts**, not unit-test methods, assertions or a coverage percentage. The runner stores dated reports and logs locally. Real Webull paper-order integration scripts are excluded; no broker-confirmed submission is established by these tests. See [TEST_RESULTS.md](TEST_RESULTS.md).
 
 ## Sprint 2 completion checklist
 
 - [ ] **Documentation/evidence:** Reconcile public README, Sprint 2, architecture, test-results and roadmap; capture exact public test output and review published diffs.
-- [ ] **Integration-level failure injection:** Prove corrupted bars never reach private indicator calculations, scanner candidate scoring or broker access in mocked tests.
-- [ ] **Private feature-branch review:** Review changes, state isolation and secrets; verify readiness before any private merge.
+- [x] **Integration-level failure injection (8/8 passed):** Prove corrupted bars never reach private indicator calculations, scanner candidate scoring or broker access in mocked tests.
+- [x] **Private feature-branch review:** Inspect production changes and runtime-file protections; isolate legacy tests; reconcile branch and verify approved regression suite. Historical secret remediation and final release merge remain separate.
 - [ ] **Coursework demo:** Show valid and invalid synthetic candles, quality-policy behavior and fail-closed boundaries without broker submission.
 
 **Additional prerequisite for scanner enforcement:** Implement trustworthy, calendar-aware quality measurements and test them with realistic session/feed scenarios; do not pass invented percentages to the Balanced V1 policy.
@@ -92,3 +92,11 @@ The 25 is a count of **scripts**, not unit-test methods, assertions or a coverag
 Neither a passing offline suite nor a quality score demonstrates real broker execution, profitability, comprehensive coverage or production readiness. Private credentials, account state, operational adapters and trade logs are not disclosed here.
 
 Related: [Architecture](docs/ARCHITECTURE_OVERVIEW.md) Â· [Testing evidence](TEST_RESULTS.md) Â· [Roadmap](projectroadmap.md) Â· [Disclosure policy](DISCLOSURE_POLICY.md).
+
+## Sprint 2 final offline verification — November 30, 2026
+
+The developer completed a final isolated regression run on the reconciled private feature branch: **25/25 approved offline scripts passed, 0 failed**, at revision `bac9e700`. An initial isolated run passed 23/25; two legacy scripts depended on initialized order state. Temporary fixtures corrected those dependencies without weakening production fail-closed behavior. Both scripts passed the targeted rerun, and the full allowlist subsequently passed. A third legacy fill-handling test was also isolated and verified.
+
+Separate developer-local verification on November 30 included 15/15 historical OHLCV unit tests, 11/11 Balanced V1 policy unit tests, 8/8 workflow failure-injection tests, seven startup scenarios, and 4/4 reconciliation contract tests. These are different kinds of evidence, recorded at their respective tested revisions. The public educational suite separately passed **42/42 unit tests in 0.047 seconds**, at public revision `3261c94`, using unittest discovery. This is developer-provided terminal evidence, not independent CI.
+
+The reconciled private feature branch was published and was zero commits behind private main. The final release merge remains unconfirmed. Session/feed-aware quality measurements, numeric quality enforcement in the scanner, broader import-time client isolation, and the sanitized coursework demonstration remain open. Real paper-broker lifecycle verification is separate. No profitability, live-money readiness, independent CI certification or coverage percentage is claimed.

@@ -1,6 +1,6 @@
 # Trader Joe's Agent — Testing and Regression Evidence
 
-**Snapshot:** November 17, 2026 (Eastern time)
+**Snapshot:** November 30, 2026 (Eastern time); historical results retained
 **Evidence:** Developer-supplied local terminal output and summary counts from the private offline runner; private source review. These results were not executed by the public repository's CI.
 
 ## Baseline 4 — Complete approved offline allowlist
@@ -36,19 +36,19 @@ One recovery script validates persisted lifecycle changes within the test proces
 
 ## Real paper integration remains pending
 
-Developer-reported paper-environment testing has reached **pre-submission** behavior, but no actual Webull paper-order submission and broker-confirmed acknowledgment were established by this Baseline 4 run. Real-broker order lookup, submission, cancellation, and end-to-end reconciliation remain separate integration work. The mandatory startup integrity gate is also planned, not implemented or verified as part of this result.
+Developer-reported paper-environment testing has reached **pre-submission** behavior, but no actual Webull paper-order submission and broker-confirmed acknowledgment were established by this Baseline 4 run. Real-broker order lookup, submission, cancellation, and end-to-end reconciliation remain separate integration work. At the time of this historical baseline, the startup gate was planned; it is now implemented and separately tested.
 
 ## Remaining verification goals
 
 - [ ] Preserve a clean, reviewed private branch and merge the validated offline scenario work.
-- [ ] Add dedicated regression protection for the corrected caller-level reconciliation path.
-- [ ] Develop and validate a separate, mandatory, fail-closed startup integrity check.
+- [x] Verify reconciliation contracts (4/4); full main-caller coverage remains separate.
+- [x] Implement and separately verify a fail-closed startup integrity check (seven scenarios).
 - [ ] Record an explicitly authorized first real paper-order submission, acknowledgment, persistent state, and reconciliation.
 - [ ] Continue fault injection and measure test coverage separately if needed.
 
 ## Historical note
 
-Earlier November 16 documentation listed 29 private test modules and only three recently reported passing suites. That was an earlier snapshot, **superseded for the 25-script offline allowlist by the November 17 Baseline 4 result**. The total inventory remains 29 modules, with the four real broker scripts excluded from offline runs.
+Earlier November 16 documentation listed 29 private test modules and only three recently reported passing suites. That was an earlier snapshot, **superseded for the 25-script offline allowlist by the November 17 Baseline 4 result**. The historical inventory was 29 modules; additional suites have since been added, with the four real broker scripts excluded from offline runs.
 
 The separate public CSV coursework exercise previously passed 6/6 local unit tests. It is not part of this private trading-agent baseline.
 
@@ -68,4 +68,14 @@ The developer provided terminal output from the recovered private offline runner
 
 Additional independently reported checks: **15/15** private historical OHLCV unit tests, **11/11** private Balanced V1 policy unit tests, and **24/24** synthetic public/private indicator parity comparisons passed. These are different categories (scripts, unit methods and comparisons); do not sum them as if they were a single test-coverage metric. The private Balanced V1 numeric quality policy is implemented but not yet wired to scanner eligibility.
 
-The public unit suite also passed according to the developer, but the exact final public `Ran N tests` count was not retained. The real broker-connected paper-order lifecycle remains unverified by these offline tests. The reports/logs and private source code were not published.
+The public unit suite subsequently passed 42/42 tests in 0.047 seconds on November 30 at public revision `3261c94`. The real broker-connected paper-order lifecycle remains unverified by these offline tests. The reports/logs and private source code were not published.
+
+## Sprint 2 final offline verification — November 30, 2026
+
+The developer completed a final isolated regression run on the reconciled private feature branch: **25/25 approved offline scripts passed, 0 failed**, at revision `bac9e700`. An initial isolated run passed 23/25; two legacy scripts depended on initialized order state. Temporary fixtures corrected those dependencies without weakening production fail-closed behavior. Both scripts passed the targeted rerun, and the full allowlist subsequently passed. A third legacy fill-handling test was also isolated and verified.
+
+Separate developer-local verification on November 30 included 15/15 historical OHLCV unit tests, 11/11 Balanced V1 policy unit tests, 8/8 workflow failure-injection tests, seven startup scenarios, and 4/4 reconciliation contract tests. These are different kinds of evidence, recorded at their respective tested revisions. The public educational suite separately passed **42/42 unit tests in 0.047 seconds**, at public revision `3261c94`, using unittest discovery. This is developer-provided terminal evidence, not independent CI.
+
+The reconciled private feature branch was published and was zero commits behind private main. The final release merge remains unconfirmed. Session/feed-aware quality measurements, numeric quality enforcement in the scanner, broader import-time client isolation, and the sanitized coursework demonstration remain open. Real paper-broker lifecycle verification is separate. No profitability, live-money readiness, independent CI certification or coverage percentage is claimed.
+
+Final report run ID: `20261130T213729_045707Z`. The final tracked worktree was clean. Raw logs remain private.

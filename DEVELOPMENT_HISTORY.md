@@ -57,3 +57,7 @@ This grouping is an editorial summary of the work visible in version control, **
 - [ ] Record the semester demonstration after it actually occurs.
 
 For present status, see [Development Status](DEVELOPMENT_STATUS.md); for scoped test outcomes, see [Test Results](TEST_RESULTS.md); for publication rules, see [Disclosure Policy](DISCLOSURE_POLICY.md).
+
+## Sprint 2 final offline verification — November 30, 2026
+
+The reconciled private feature branch was published following a clean-worktree 25/25 offline regression run. See [Test Results](TEST_RESULTS.md) for the dated evidence and [Sprint 2](SPRINT_2.md) for remaining release work.

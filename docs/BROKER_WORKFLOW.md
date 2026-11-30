@@ -97,3 +97,7 @@ Next required evidence: validated broker acknowledgment / reconciliation
 For a course review, first run the public offline CSV analysis and its automated tests. Then demonstrate a **sanitized, non-executing** private workflow: a synthetic trade proposal, risk-check details, the operator permission gate, a named blocked outcome, and representative local order-state transitions driven by mocks. Show an actual paper-broker transaction only if separately authorized and fully verified; do not imply that mock results prove broker execution.
 
 Related: [Architecture Overview](ARCHITECTURE_OVERVIEW.md) · [Sprint 2](../SPRINT_2.md) · [Test Results](../TEST_RESULTS.md) · [Project Roadmap](../projectroadmap.md).
+
+## Sprint 2 final offline verification — November 30, 2026
+
+The private startup gate, OHLCV failure-injection checks and reconciliation contracts have separately passed offline checks. The reconciled private feature branch passed 25/25 approved offline scripts in a separate verification worktree. Neither broker execution nor complete runtime readiness is established. See [Test Results](../TEST_RESULTS.md).

@@ -51,3 +51,7 @@ The production-facing private paths now apply **raw OHLCV integrity validation b
 A separate **Balanced V1 quality policy** has been implemented and tested privately, using historical coverage (30), freshness (25), session completeness (20), volume reliability (15) and feed consistency (10). Below 75 would block candidate scoring; 75–89.99 would allow a warning; 90+ would pass without a quality warning. Missing factor measurements remain **UNRATED**. The numeric policy is **not yet integrated into the scanner** because exchange/session-aware factor measurements require further development.
 
 Quality eligibility never substitutes for portfolio, human authorization, runtime trading permission, startup safety or broker reconciliation checks. Details and evidence: [Sprint 2](../SPRINT_2.md) and [Test Results](../TEST_RESULTS.md).
+
+## Sprint 2 final offline verification — November 30, 2026
+
+The private startup gate, OHLCV failure-injection checks and reconciliation contracts have separately passed offline checks. The reconciled private feature branch passed 25/25 approved offline scripts in a separate verification worktree. Neither broker execution nor complete runtime readiness is established. See [Test Results](../TEST_RESULTS.md).

@@ -5,14 +5,14 @@
 
 Trader Joe's Agent is an ongoing Python software engineering project that combines market analysis, candidate discovery, supervised operation, operational safeguards, and reliability testing. This repository is its **coursework-facing development portfolio**, not the operational trading engine.
 
-> **Current stage (November 30, 2026):** Historical OHLCV integrity checks are integrated ahead of private indicator calculations; the approved private offline regression was **25/25 PASS** after integration. Separate developer-reported results include **15/15 OHLCV validation tests**, **11/11 Balanced V1 policy tests**, and **24/24 synthetic indicator-parity checks**. Numeric quality scoring is **not yet enforced in the scanner**; real broker execution remains unverified.
+> **Earlier November 30 snapshot (superseded by the final verification below):** Historical OHLCV integrity checks are integrated ahead of private indicator calculations; the approved private offline regression was **25/25 PASS** after integration. Separate developer-reported results include **15/15 OHLCV validation tests**, **11/11 Balanced V1 policy tests**, and **24/24 synthetic indicator-parity checks**. Numeric quality scoring is **not yet enforced in the scanner**; real broker execution remains unverified.
 
 ## Project at a glance
 
 | Metric | Reviewed evidence | Interpretation |
 | --- | --- | --- |
 | **Historical private inventory: 29 test modules** | Reviewed November 17, 2026 | Inventory later grew; the approved offline regression retains 25 scripts, excluding actual broker-integration scenarios |
-| **25/25 approved offline scripts passed** | Developer-run November 30 after OHLCV integration; revision `76efc25` | Script-level regression evidence; not real broker execution or measured coverage |
+| **25/25 approved offline scripts passed** | Developer-run November 30 in a separate reconciled worktree; revision `bac9e700` | Script-level regression evidence; not real broker execution or measured coverage |
 | **Persistent offline regression runner** | Records per-script exit codes, success markers, timestamped logs, summary CSV/JSON, and tested Git revision | Repeatable developer-local evidence; not independent public-repository CI |
 | **First Git record: October 7, 2026** | Earliest previously reviewed private commit | Project work may have started earlier |
 | **Paper submission readiness** | Pre-submission paper testing reported by developer | No actual broker paper-order submission or acknowledgment verified end-to-end |
@@ -64,7 +64,8 @@ The expanded suite covers execution permissions, explicit human authorization, o
 | **October 20–26, 2026** | Continued controlled-operation and recovery hardening |
 | **November 16, 2026 (Eastern)** | Test-harness refinements and a reconciliation control-flow correction |
 | **November 17, 2026** | Offline Baseline 4: 25/25 scripts passed; persistent fail-on-error reporting added; six scenario scripts isolated |
-| **Next** | Startup integrity design, targeted regression expansion, and controlled first paper-order submission |
+| **November 30, 2026** | Startup integrity, OHLCV failure injection, reconciliation contracts and isolated regression verification |
+| **Next** | Release integration, sanitized coursework demonstration and separate paper lifecycle verification |
 
 [Full Git-backed development history](DEVELOPMENT_HISTORY.md) · [Engineering achievements](ENGINEERING_ACHIEVEMENTS.md) · [Engineering changelog](CHANGELOG.md)
 
@@ -93,9 +94,9 @@ The **Chimp Office** is an optional Phaser 4 concept meant to make Trader Joe's 
 
 ## Upcoming priorities
 
-1. Preserve the verified 25-script offline regression baseline and add isolated OHLCV-to-indicator failure-injection tests.
+1. Preserve the verified isolated 25-script baseline and completed OHLCV failure-injection tests.
 2. Build exchange-session- and feed-aware quality measurements before considering Balanced V1 scanner threshold enforcement.
-3. Review private feature-branch changes, safeguard operational files, and finalize Sprint 2 documentation/evidence.
+3. Complete private release integration and retain scoped Sprint 2 evidence.
 4. Prepare a sanitized, non-executing synthetic-data demonstration for coursework.
 5. Separately plan controlled paper-broker lifecycle verification; no real submission is established by the offline suite.
 
@@ -150,3 +151,11 @@ Every proposed disclosure is subject to [Disclosure Policy](DISCLOSURE_POLICY.md
 ## Broker integration and order lifecycle
 
 The private agent separates market analysis from broker execution. It uses explicit operator authorization, risk and state checks, a restricted Webull paper-order adapter, and tracked order states. [See the broker workflow and sanitized demonstration](docs/BROKER_WORKFLOW.md). Real end-to-end paper-broker execution remains a separate verification milestone.
+
+## Sprint 2 final offline verification — November 30, 2026
+
+The developer completed a final isolated regression run on the reconciled private feature branch: **25/25 approved offline scripts passed, 0 failed**, at revision `bac9e700`. An initial isolated run passed 23/25; two legacy scripts depended on initialized order state. Temporary fixtures corrected those dependencies without weakening production fail-closed behavior. Both scripts passed the targeted rerun, and the full allowlist subsequently passed. A third legacy fill-handling test was also isolated and verified.
+
+Separate developer-local verification on November 30 included 15/15 historical OHLCV unit tests, 11/11 Balanced V1 policy unit tests, 8/8 workflow failure-injection tests, seven startup scenarios, and 4/4 reconciliation contract tests. These are different kinds of evidence, recorded at their respective tested revisions. The public educational suite separately passed **42/42 unit tests in 0.047 seconds**, at public revision `3261c94`, using unittest discovery. This is developer-provided terminal evidence, not independent CI.
+
+The reconciled private feature branch was published and was zero commits behind private main. The final release merge remains unconfirmed. Session/feed-aware quality measurements, numeric quality enforcement in the scanner, broader import-time client isolation, and the sanitized coursework demonstration remain open. Real paper-broker lifecycle verification is separate. No profitability, live-money readiness, independent CI certification or coverage percentage is claimed.

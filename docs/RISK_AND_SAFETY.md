@@ -38,3 +38,7 @@ The private project has implemented state and reconciliation safeguards and unde
 Regression tests can cover failure scenarios and help prevent repeated bugs, but a passing simulated test cannot substitute for real integration verification.
 
 **Related:** [Test Results](../TEST_RESULTS.md) · [Market Analysis & Indicators](MARKET_ANALYSIS.md) · [Disclosure Policy](../DISCLOSURE_POLICY.md)
+
+## Sprint 2 final offline verification — November 30, 2026
+
+The private startup gate, OHLCV failure-injection checks and reconciliation contracts have separately passed offline checks. The reconciled private feature branch passed 25/25 approved offline scripts in a separate verification worktree. Neither broker execution nor complete runtime readiness is established. See [Test Results](../TEST_RESULTS.md).

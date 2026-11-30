@@ -120,3 +120,7 @@ Next priorities are maintaining the offline regression baseline, adding direct c
 **Engineering reasoning:** The [Decision Log](DECISION_LOG.md) explains alternatives considered, why conservative behavior became a priority, and why richer data remains deferred.
 
 **Related:** [Development History](DEVELOPMENT_HISTORY.md) · [Roadmap](ROADMAP.md) · [Risk & Safety](docs/RISK_AND_SAFETY.md) · [Sprint 1 retrospective](SPRINT_1_RETROSPECTIVE.md)
+
+## Sprint 2 final offline verification — November 30, 2026
+
+A clean verification environment exposed three legacy tests with operational-state dependencies. Isolating the fixtures and preserving production rejection behavior enabled the final 25/25 passing run. This demonstrates why independent test environments matter. See [Test Results](TEST_RESULTS.md).

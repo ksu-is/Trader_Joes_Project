@@ -25,7 +25,7 @@ This roadmap shows **where the project stands, what we will verify next, and wha
 | Market analysis and candidate discovery | ✅ Implemented; broader validation outstanding | Test representative data and analysis edge cases |
 | Portfolio-aware sizing and risk controls | ✅ Implemented; 🧪 verification ongoing | Confirm expected outcomes across realistic and abnormal inputs |
 | Deliberate operator authorization | ✅ Implemented; 🧪 selected tests passed historically | Include in current regression baseline |
-| Mandatory startup integrity gate | ⬜ Proposed; not yet implemented | Define non-destructive preflight, failure behavior, and eligibility checks |
+| Mandatory startup integrity gate | ✅ Implemented; seven standalone scenarios passed | Broader runtime readiness and integration verification |
 | Persistence, duplicate guards, recovery | ✅ Implemented; 🧪 selected tests passed historically | Test additional interrupted and failed-write cases |
 | Webull account / portfolio connectivity | ✅ Implemented integration work | Distinguish connectivity from order-lifecycle validation |
 | Controlled Webull paper workflows | 🧪 Integration developed; lifecycle validation incomplete | Capture real paper-environment observations |
@@ -73,8 +73,8 @@ These milestones represent **implementation history**, not proof of comprehensiv
 
 These are the **highest-priority technical items**, in suggested sequence. Use the small checklist below to track the immediate action; retain findings in the [Test Results](TEST_RESULTS.md) document.
 
-- [ ] **T1 — Current regression baseline:** Run all applicable private test modules in an isolated, non-executing environment. Record date, test runner, passed/failed/skipped totals, and which cases were not run.
-- [ ] **T2 — Classify and address failures:** Separate legitimate regressions from outdated test expectations or environmental issues. Preserve meaningful assertions; rerun affected tests.
+- [x] **T1 — Current regression baseline (approved offline scope):** Run all applicable private test modules in an isolated, non-executing environment. Record date, test runner, passed/failed/skipped totals, and which cases were not run.
+- [x] **T2 — Classify and address failures:** Separate legitimate regressions from outdated test expectations or environmental issues. Preserve meaningful assertions; rerun affected tests.
 - [ ] **T3 — Reconciliation caller regression:** Test the corrected main calling path across empty, matching, and mismatching outcomes; record observed results.
 - [ ] **T4 — Persistence and audit failure injection:** Exercise selected interrupted writes, state recovery, and journal-write failures without real broker submission.
 - [ ] **T5 — Paper integration evidence:** After offline checks, conduct deliberately authorized, controlled paper scenarios and document actual acknowledgement, recorded state, restart/reconciliation behavior, and unresolved outcomes.
@@ -85,7 +85,7 @@ These are the **highest-priority technical items**, in suggested sequence. Use t
 
 ## Proposed startup integrity gate — design and acceptance criteria
 
-**Status: Proposed, not implemented or validated.** The intent is to establish verified operational readiness before an already supervised session can become eligible for activation. This is not a guarantee of perfect operation and does not replace ongoing runtime safeguards.
+**Historical design criteria:** Initial gate now implemented and separately tested; broader criteria remain open. The intent is to establish verified operational readiness before an already supervised session can become eligible for activation. This is not a guarantee of perfect operation and does not replace ongoing runtime safeguards.
 
 - Startup must begin without execution authority. A completed preflight must **never automatically arm** the application.
 - Preflight should verify required configuration and dependencies, usable storage and audit facilities, coherent persisted state, unresolved-operation status, and required read-only external readiness, as appropriate to the selected mode.
@@ -166,9 +166,9 @@ This update supplements the historical roadmap above. It concerns the public syn
 - [x] **DONE:** Implement basic public indicators, returns, volatility, and rule-based trend classification.
 - [x] **DONE:** Implement public RSI, MACD, EMA, and Bollinger Bands with regression tests; developer reports local suite passed.
 - [x] **DONE (review only):** Compare public calculations and private `Indicators.py`/market-data safeguards; identify gaps without replacing mature private code.
-- [ ] **NEXT:** Capture exact local test totals and dated outputs for the public suite.
-- [ ] **NEXT:** Prototype reusable historical OHLCV integrity validation, including ordering, duplicates, finite values, and timestamp cases.
-- [ ] **NEXT:** Add private regression fixtures for flat RSI neutral behavior and cross-implementation agreement; only then integrate.
+- [x] **DONE:** Record public suite result: 42/42 tests passed in 0.047 seconds on November 30.
+- [x] **DONE:** Prototype reusable historical OHLCV integrity validation, including ordering, duplicates, finite values, and timestamp cases.
+- [x] **DONE:** Add private flat-RSI parity correction and synthetic comparison checks (24/24 previously reported).
 - [ ] **LATER:** Supervised, sanitized live course demonstration; paper-broker lifecycle still requires separate confirmation.
 
 See [Sprint 2](SPRINT_2.md) and [Architecture](docs/ARCHITECTURE_OVERVIEW.md).
@@ -185,8 +185,16 @@ The earlier roadmap entries above preserve planning history. Current private fea
 - [x] Implement and developer-test the private **Balanced V1 policy evaluator** (11/11 unit tests), distinct from raw integrity and candidate scoring.
 - [ ] Design verified market-session/feed-aware inputs for all five quality factors and integrate measured Balanced V1 eligibility into scanner only after tests justify it.
 - [ ] Complete Sprint 2 documentation and exact public test-count evidence; review public/private disclosure and branch merge readiness.
-- [ ] Add isolated end-to-end OHLCV failure-injection checks before indicators/scoring/broker use.
+- [x] Add isolated function-level OHLCV failure-injection checks before indicators/scoring/account access (8/8 passed).
 - [ ] Create a sanitized, non-executing Sprint 2 synthetic-data course demonstration.
 - [ ] Verify real paper-broker submissions and reconciliation separately; **not covered** by offline pass counts.
 
 See [Sprint 2](SPRINT_2.md) and [Test Results](TEST_RESULTS.md). These updates do not claim profitability, production readiness, full coverage or completed course submission.
+
+## Sprint 2 final offline verification — November 30, 2026
+
+The developer completed a final isolated regression run on the reconciled private feature branch: **25/25 approved offline scripts passed, 0 failed**, at revision `bac9e700`. An initial isolated run passed 23/25; two legacy scripts depended on initialized order state. Temporary fixtures corrected those dependencies without weakening production fail-closed behavior. Both scripts passed the targeted rerun, and the full allowlist subsequently passed. A third legacy fill-handling test was also isolated and verified.
+
+Separate developer-local verification on November 30 included 15/15 historical OHLCV unit tests, 11/11 Balanced V1 policy unit tests, 8/8 workflow failure-injection tests, seven startup scenarios, and 4/4 reconciliation contract tests. These are different kinds of evidence, recorded at their respective tested revisions. The public educational suite separately passed **42/42 unit tests in 0.047 seconds**, at public revision `3261c94`, using unittest discovery. This is developer-provided terminal evidence, not independent CI.
+
+The reconciled private feature branch was published and was zero commits behind private main. The final release merge remains unconfirmed. Session/feed-aware quality measurements, numeric quality enforcement in the scanner, broader import-time client isolation, and the sanitized coursework demonstration remain open. Real paper-broker lifecycle verification is separate. No profitability, live-money readiness, independent CI certification or coverage percentage is claimed.

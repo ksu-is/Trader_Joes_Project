@@ -166,9 +166,9 @@ The project has developed through research, discussion, engineering tradeoffs, a
 
 **Why.** Supporting more strategies is not automatically beneficial before corresponding safeguards and verification exist. Deferring a feature can be a deliberate engineering decision rather than an omission.
 
-## Decision 13 — Require verified startup readiness before active operation (proposed)
+## Decision 13 — Require verified startup readiness before active operation
 
-**Status:** Proposed architectural enhancement; **not yet implemented or tested**. **Evidence:** Developer-confirmed design discussion, November 17, 2026.
+**Status:** Initial local-state startup gate implemented and separately tested; broader readiness checks remain open. **Evidence:** Developer-confirmed design discussion, November 17, 2026.
 
 **Problem.** Passing historical regression tests or starting the application does not prove that its current configuration, persisted state, dependencies, and required services are ready for a supervised active session. The developer wants the application to establish operational integrity *before* it is allowed to become active.
 
@@ -189,3 +189,7 @@ Early conversations are being reviewed as selected excerpts, **not complete tran
 For each new decision, record the problem, options, selected direction, reasons, evidence, tradeoffs, and conditions that would justify reconsideration. **Not choosing an option today does not mean ruling it out permanently.**
 
 **Related:** [Engineering Achievements](ENGINEERING_ACHIEVEMENTS.md) · [Research](RESEARCH.md) · [Sprint 1 Retrospective](SPRINT_1_RETROSPECTIVE.md) · [Testing Evidence](TEST_RESULTS.md)
+
+## Sprint 2 final offline verification — November 30, 2026
+
+Keep startup checks separate from offline regressions. The initial gate passed seven scenarios, while a clean-worktree regression exposed and corrected hidden fixture dependencies. Do not initialize operational state merely to make a test pass. See [Test Results](TEST_RESULTS.md).

@@ -1,6 +1,6 @@
 # Engineering Decision Log — Trader Joe's Agent
 
-**Working record | Reviewed November 16, 2026 (Eastern time)**
+**Working record | Reviewed November 30, 2026 (Eastern time)**
 
 The project has developed through research, discussion, engineering tradeoffs, and repeated *what-if* questions. This log captures the reasoning behind selected directions, including options postponed or rejected. A rejected option is not necessarily a bad approach; it may simply be premature for the current development stage.
 
@@ -64,7 +64,7 @@ The project has developed through research, discussion, engineering tradeoffs, a
 
 ## Decision 05 — Keep regression tests aligned with the evolving application
 
-**Status:** Maintenance completed for selected suites; current complete regression baseline pending. **Evidence:** November 16 private commits and developer-confirmed repeated historical test runs.
+**Status:** Maintenance completed; current approved offline baseline verified in a separate worktree. **Evidence:** November 16 private commits and developer-confirmed repeated historical test runs.
 
 **Problem.** The main workflow and state handling changed substantially, leaving some earlier test expectations outdated and creating a need for stricter isolation.
 
@@ -172,13 +172,113 @@ The project has developed through research, discussion, engineering tradeoffs, a
 
 **Problem.** Passing historical regression tests or starting the application does not prove that its current configuration, persisted state, dependencies, and required services are ready for a supervised active session. The developer wants the application to establish operational integrity *before* it is allowed to become active.
 
-**Chosen direction to implement and evaluate.** Introduce a mandatory, non-destructive startup integrity gate. Begin unarmed, check essential local and mode-specific external prerequisites, report pass/fail/unavailable/uncertain results, and block activation on any critical failure or ambiguity. A successful check only establishes eligibility for **separate explicit operator authorization**; it never grants execution authority by itself.
+**Chosen direction.** Introduce a mandatory, non-destructive startup integrity gate. Begin unarmed, check essential local and mode-specific external prerequisites, report pass/fail/unavailable/uncertain results, and block activation on any critical failure or ambiguity. A successful check only establishes eligibility for **separate explicit operator authorization**; it never grants execution authority by itself.
 
 **Contrasting approach.** Run the entire regression suite on every startup, including mock-based failure-injection tests, or treat an earlier all-green test run as sufficient current readiness evidence.
 
 **Why.** Regression tests are valuable for development, but some intentionally simulate harmful conditions and should not touch operational state. Startup checks should instead inspect the real operating environment safely. Readiness evidence becomes stale after relevant state or configuration changes, so validation must be scoped and invalidated appropriately. Continuous runtime protections remain essential.
 
-**Evidence needed to adopt.** Implement and test the gate in the private application; demonstrate non-destructive checks, fail-closed outcomes, stale-result handling, no automatic arming, and compatibility with existing authorization and reconciliation protections. Until then, this is a documented proposal, not a current safety guarantee.
+**Current evidence and limitations.** Seven standalone startup scenarios passed, including missing or corrupt local state, unresolved activity and unsafe configuration. The initial local-state gate does not automatically grant authorization. Full schema validation, broader external readiness and invalidation behavior remain future verification; the gate is not a comprehensive readiness guarantee.
+
+## Sprint 2 decisions — November 30, 2026
+
+The following entries record implemented choices and reasonable alternatives, not a claim that every alternative underwent a formal experiment. See [Test Results](TEST_RESULTS.md) for the dated evidence.
+
+## Decision 14 — Reject invalid historical data before analysis
+
+**Problem.** A valid latest candle cannot establish that the historical series used by indicators is trustworthy.
+
+**Chosen approach.** Validate the full supplied OHLCV history before indicator calculations in the private analysis paths.
+
+**Tradeoff and rationale.** Checking only the latest observation or silently repairing questionable bars could conceal defects. Early rejection can reduce usable data, but makes failure explicit.
+
+**Evidence and status.** 15/15 private validation unit tests and 8/8 mocked workflow integration tests passed at their respective revisions. Public synthetic validation is independently implemented.
+
+**Revisit when.** Session-aware freshness and coverage checks are designed and tested.
+
+## Decision 15 — Establish indicator agreement with synthetic fixtures
+
+**Problem.** Public and private calculations can disagree on edge cases despite using the same indicator name.
+
+**Chosen approach.** Compare implementations with deterministic synthetic inputs and correct the private flat-series RSI result to a neutral value.
+
+**Tradeoff and rationale.** Replacing mature private analysis wholesale would introduce unnecessary risk. Targeted parity checks expose semantic differences without requiring real account data.
+
+**Evidence and status.** 24/24 synthetic parity comparisons were reported passing; the public comparison harness has four passing unit methods.
+
+**Revisit when.** Additional representative series and numerical edge cases are available.
+
+## Decision 16 — Separate raw integrity, data quality and candidate evaluation
+
+**Problem.** Structurally valid observations may still have incomplete coverage or delayed data; attractive candidate scores cannot compensate for invalid input.
+
+**Chosen approach.** Keep a hard integrity gate and a separate quality-policy evaluator. Defer scanner enforcement until measured, session/feed-aware inputs exist.
+
+**Tradeoff and rationale.** Immediate threshold enforcement would offer apparent precision without reliable measurements. Deferral preserves the distinction between an implemented policy and a validated integration.
+
+**Evidence and status.** 11/11 private policy unit tests passed. Numerical scanner eligibility is not yet enforced by this policy.
+
+**Revisit when.** Calendar-aware measurements and missing-data behavior are verified.
+
+## Decision 17 — Reconcile observed state without inventing missing facts
+
+**Problem.** Order identifiers, recorded quantities and externally observed information may disagree or be unavailable.
+
+**Chosen approach.** Strengthen reconciliation contracts and reject missing or invalid evidence rather than assuming consistency.
+
+**Tradeoff and rationale.** Permissive fallbacks can hide discrepancies. Conservative rejection may require more operator review, but avoids treating uncertainty as success.
+
+**Evidence and status.** Four reconciliation contract tests passed repeatedly. These are offline contracts, not full real-broker or main-caller validation.
+
+**Revisit when.** Partial-fill exposure and broader caller-level and broker reconciliation are verified.
+
+## Decision 18 — Challenge green tests in a separate worktree
+
+**Problem.** The earlier 25/25 regression run could rely on files already present in the operational directory.
+
+**Chosen approach.** Use a separate Git worktree with no operational files present at initial inspection, reconcile the feature branch with main, and rerun the approved allowlist.
+
+**Tradeoff and rationale.** A second run costs time but provides stronger evidence than repeating tests in the same environment. A force merge or acceptance of the original green result would not resolve the hidden dependency question.
+
+**Evidence and status.** The initial reconciled run returned 23/25; targeted corrections produced 2/2 and the final run returned 25/25. The tested feature revision was published, zero commits behind main before the evidence-only update.
+
+**Revisit when.** Future releases change dependencies, state handling or branch integration.
+
+## Decision 19 — Repair fixtures rather than weakening fail-closed behavior
+
+**Problem.** Legacy submission and journal tests failed because required order state was missing; a separate fill test had also used operational paths.
+
+**Chosen approach.** Initialize temporary test state and redirect persistence to isolated fixtures while retaining production rejection behavior and meaningful assertions.
+
+**Tradeoff and rationale.** Creating operational files just to pass tests or allowing production to proceed on missing state would conceal the actual defect. Test isolation is the correct layer to change.
+
+**Evidence and status.** Three legacy scripts received isolation corrections; the two failing scripts passed their targeted rerun and all 25 approved scripts then passed.
+
+**Revisit when.** New persistence tests are added; broader side-effect isolation remains an ongoing goal.
+
+## Decision 20 — Protect runtime files and reduce import side effects
+
+**Problem.** Local state, logs and authentication artifacts should not be treated as normal source files; importing a module should not unnecessarily contact an account service.
+
+**Chosen approach.** Expand runtime-file ignore rules and remove an explicit import-time account query.
+
+**Tradeoff and rationale.** Ignore rules reduce accidental tracking but cannot remove historical exposures. Removing one query does not prove all SDK initialization is side-effect free.
+
+**Evidence and status.** Private changes were committed and included in the verified feature branch. Broader client initialization and credential hygiene remain open.
+
+**Revisit when.** Client construction is isolated and credential handling and historical exposure are independently reviewed.
+
+## Decision 21 — Publish educational evidence, not operational implementation
+
+**Problem.** Coursework needs demonstrable code and credible engineering evidence without publishing sensitive financial or operational material.
+
+**Chosen approach.** Maintain separate synthetic public examples and sanitized private milestone summaries. Record script counts, unit-method counts and comparisons independently.
+
+**Tradeoff and rationale.** A source mirror would expose unnecessary details; reporting only vague progress would make assessment harder. Scoped evidence balances transparency and security.
+
+**Evidence and status.** The public suite passed 42/42 in 0.047 seconds; the private allowlist passed 25/25 separately. Neither result establishes broker execution or coverage.
+
+**Revisit when.** Instructor requirements or publication scope change; review disclosure before adding private material.
 
 ## How we treat partial historical conversations
 

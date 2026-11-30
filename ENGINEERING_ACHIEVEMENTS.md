@@ -1,6 +1,6 @@
 # Engineering Achievements — Trader Joe's Agent
 
-**Development evidence reviewed:** October 7–November 17, 2026 (Eastern time)
+**Development evidence reviewed:** October 7–November 30, 2026 (Eastern time)
 **Purpose:** Explain the engineering challenges encountered, the changes made, and the evidence supporting those changes.
 
 Trader Joe's Agent has grown through more than feature additions. Significant work has focused on making an automated application behave predictably when permissions, external responses, or persisted information are uncertain. These case studies are based on the private project's recorded Git history and reported test outcomes. They describe software-engineering accomplishments, not trading results.
@@ -111,15 +111,113 @@ Trader Joe's Agent has grown through more than feature additions. Significant wo
 
 **Evidence and status.** At private revision `53c30cf3ebc796194b629290b4634c3456052853`, the developer reported a complete runner result of **25/25 passing scripts, zero failures, and exit code 0**. This is developer-local offline evidence; it is not CI verification or real broker execution.
 
+## Sprint 2 engineering case studies
+
+## Achievement 11 — Full-history market-data integrity
+
+**Development milestone:** November 30, 2026
+
+**Challenge.** Indicators consume historical observations, so one malformed older candle can undermine later calculations even when the latest candle appears valid.
+
+**What changed.** Implemented full-history validation in public synthetic examples and integrated private raw-data checks ahead of indicator computation in analysis paths.
+
+**Why it matters.** Prevents known corrupt inputs from flowing downstream and makes rejection explainable.
+
+**Evidence and status.** 15/15 private validation unit tests and 8/8 mocked workflow integration tests passed; broader session-aware data measurements remain pending.
+
+## Achievement 12 — Indicator parity and edge-case correction
+
+**Development milestone:** November 30, 2026
+
+**Challenge.** Equivalent-looking indicator implementations disagreed on flat-price behavior.
+
+**What changed.** Used deterministic synthetic comparisons and corrected private flat-series RSI to neutral behavior.
+
+**Why it matters.** Demonstrates that numerical correctness requires checking edge cases, not merely producing a chart or a plausible number.
+
+**Evidence and status.** 24/24 synthetic comparisons reported passing. The public comparison harness separately passed four unit tests.
+
+## Achievement 13 — Layered quality policy without premature enforcement
+
+**Development milestone:** November 30, 2026
+
+**Challenge.** Valid raw data does not necessarily imply adequate quality, and unavailable measurements should not be replaced with invented scores.
+
+**What changed.** Implemented a separate private Balanced V1 policy evaluator with explicit missing-input and integrity-failure handling, keeping scanner enforcement deferred.
+
+**Why it matters.** Separates data reliability from candidate attractiveness and execution authority.
+
+**Evidence and status.** 11/11 policy unit methods passed. Calendar/session/feed-aware measurement integration remains open.
+
+## Achievement 14 — Non-destructive startup and reconciliation checks
+
+**Development milestone:** November 30, 2026
+
+**Challenge.** A previous passing regression run cannot establish the readiness of a new process or consistency of its current persisted state.
+
+**What changed.** Added initial local-state startup checks and strengthened order and position reconciliation contracts.
+
+**Why it matters.** Makes uncertainty a reason to block rather than an implied permission to act.
+
+**Evidence and status.** Seven startup scenarios and 4/4 reconciliation contract tests passed. Full schema coverage, broader runtime readiness and broker lifecycle validation remain outstanding.
+
+## Achievement 15 — Discovering hidden dependencies despite a green baseline
+
+**Development milestone:** November 30, 2026
+
+**Challenge.** The earlier 25/25 run did not prove that tests were independent of existing operational files.
+
+**What changed.** Created a separate verification worktree, reconciled the feature branch with main, and reran the approved suite. The run exposed two failures caused by absent initialized order state.
+
+**Why it matters.** The failures demonstrated production missing-state rejection was still effective and revealed that the test environment, not the safeguard, needed correction.
+
+**Evidence and status.** Initial isolated run: 23/25. A separate legacy fill-handling test had also been corrected after source review.
+
+## Achievement 16 — Restoring reproducibility without relaxing safety
+
+**Development milestone:** November 30, 2026
+
+**Challenge.** Legacy tests could depend on or modify ordinary persistence paths.
+
+**What changed.** Redirected three legacy scripts to temporary test state, initialized only test fixtures, retained assertions, and reran targeted and full regressions.
+
+**Why it matters.** An independently repeatable test result is stronger evidence than a pass dependent on existing application files.
+
+**Evidence and status.** Targeted rerun: 2/2. Final isolated allowlist: 25/25 PASS, zero failures, clean tracked working tree, tested revision `bac9e700`. Feature publication was confirmed; private main merge is not claimed.
+
+## Achievement 17 — Hardening repository and import boundaries
+
+**Development milestone:** November 30, 2026
+
+**Challenge.** Operational artifacts can accidentally enter source history, and module imports can trigger unnecessary external work.
+
+**What changed.** Expanded runtime-file protections and removed an explicit import-time account query.
+
+**Why it matters.** Reduces accidental exposure and unnecessary side effects while preserving the distinction between preventive ignore rules and actual secret remediation.
+
+**Evidence and status.** Changes included in the verified feature branch. Broader client initialization isolation and historical credential review remain necessary.
+
+## Achievement 18 — Delivering independently testable public coursework
+
+**Development milestone:** November 30, 2026
+
+**Challenge.** A portfolio must show executable learning outcomes without exposing the operational trading engine.
+
+**What changed.** Maintained separate broker-independent synthetic-data code, expanded public tests, and aligned the public engineering narrative with private offline evidence.
+
+**Why it matters.** Allows assessment of algorithms, validation and software-engineering practices without publishing operational source or financial records.
+
+**Evidence and status.** Public suite: 42/42 unit methods passed in 0.047 seconds on November 30. Private 25/25 counts scripts, not unit methods; neither is a coverage measure or broker certification.
+
 ## Current test inventory and next steps
 
-**29 private Python test modules** are currently inventoried: **25 included in the successful offline Baseline 4 run**, with **four real paper-broker integration scripts deliberately kept separate**. Counts refer to scripts, not individual test cases or measured code coverage.
+**29 private Python test modules** were inventoried during the November 17 review (the inventory has since grown): **25 included in the successful offline Baseline 4 run**, with **four real paper-broker integration scripts deliberately kept separate**. Counts refer to scripts, not individual test cases or measured code coverage.
 
-Next priorities are maintaining the offline regression baseline, adding direct caller-level reconciliation regression coverage, implementing a **separate fail-closed startup integrity check**, and recording a first controlled real paper-order submission with acknowledgment and reconciliation. Actual submission to Webull paper has **not** yet been demonstrated by this baseline.
+Next priorities are preserving the verified offline baseline, completing private release integration, expanding caller-level and startup readiness coverage, preparing the sanitized course demonstration, and separately verifying the paper-broker lifecycle. Actual paper-broker submission has not been demonstrated by these offline results.
 
 **Engineering reasoning:** The [Decision Log](DECISION_LOG.md) explains alternatives considered, why conservative behavior became a priority, and why richer data remains deferred.
 
-**Related:** [Development History](DEVELOPMENT_HISTORY.md) · [Roadmap](ROADMAP.md) · [Risk & Safety](docs/RISK_AND_SAFETY.md) · [Sprint 1 retrospective](SPRINT_1_RETROSPECTIVE.md)
+**Related:** [Development History](DEVELOPMENT_HISTORY.md) · [Roadmap](projectroadmap.md) · [Risk & Safety](docs/RISK_AND_SAFETY.md) · [Sprint 1 retrospective](SPRINT_1_RETROSPECTIVE.md)
 
 ## Sprint 2 final offline verification — November 30, 2026
 
